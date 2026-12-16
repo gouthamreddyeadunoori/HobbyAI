@@ -27,8 +27,22 @@ jobs:
           cache: maven
 
       - name: Build Spring Boot application
-        run: mvn -B clean package -DskipTests
         working-directory: backend
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if bash mvnw -B -U clean package -DskipTests; then
+              exit 0
+            fi
+
+            if [ "$attempt" -eq 5 ]; then
+              echo "Maven build failed after 5 attempts."
+              exit 1
+            fi
+
+            delay=$((attempt * 20))
+            echo "Maven download failed. Retrying in ${delay} seconds..."
+            sleep "$delay"
+          done
 
       - name: Build backend Docker image
         run: docker build -t hobbyai-backend ./backend
