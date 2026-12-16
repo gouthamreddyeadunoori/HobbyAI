@@ -2,9 +2,8 @@
 import { useState } from "react";
 import "./App.css";
 
-const API_URL = "/api/users";
-const AI_API_URL = "/api/recommendations";
-
+const API_URL = `${import.meta.env.VITE_API_URL}/api/users`;
+const AI_API_URL = `${import.meta.env.VITE_API_URL}/api/recommendations`;
 function App() {
   const [name, setName] = useState("");
   const [hobbyInput, setHobbyInput] = useState("");
