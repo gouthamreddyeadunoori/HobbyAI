@@ -27,9 +27,8 @@ jobs:
           cache: maven
 
       - name: Build Spring Boot application
-        run: |
-          cd backend
-          bash mvnw -B clean package -DskipTests
+        run: mvn -B clean package -DskipTests
+        working-directory: backend
 
       - name: Build backend Docker image
         run: docker build -t hobbyai-backend ./backend
