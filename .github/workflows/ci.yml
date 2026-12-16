@@ -26,11 +26,16 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Set up Maven
+        uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: '3.9.9'
+
       - name: Build Spring Boot application
         working-directory: backend
         run: |
           for attempt in 1 2 3 4 5; do
-            if bash mvnw -B -U clean package -DskipTests; then
+            if mvn -B clean package -DskipTests; then
               exit 0
             fi
 
@@ -40,7 +45,7 @@ jobs:
             fi
 
             delay=$((attempt * 20))
-            echo "Maven download failed. Retrying in ${delay} seconds..."
+            echo "Maven dependency download failed. Retrying in ${delay} seconds..."
             sleep "$delay"
           done
 
