@@ -6,9 +6,12 @@ WORKDIR /app
 
 COPY pom.xml .
 COPY src ./src
-
-RUN mvn -B clean package -DskipTests
-
+RUN for attempt in 1 2 3 4 5; do \
+      mvn -B -U clean package -DskipTests && break; \
+      if [ "$attempt" -eq 5 ]; then exit 1; fi; \
+      echo "Maven download failed. Retrying in $((attempt * 15)) seconds..."; \
+      sleep $((attempt * 15)); \
+    done
 # Runtime stage
 FROM eclipse-temurin:21-jre
 
